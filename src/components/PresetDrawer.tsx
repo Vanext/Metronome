@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { SENIOR_PRESETS } from '../constants/presets';
+import { EWI_PRESETS } from '../constants/presets';
 import { TempoPreset } from '../types';
 import { X, Check, Music, Sun, Flame, Sparkles } from 'lucide-react';
 
@@ -67,7 +67,7 @@ export const PresetDrawer: React.FC<PresetDrawerProps> = ({
 
         {/* Presets List */}
         <div className="overflow-y-auto py-3 space-y-2.5 flex-1 pr-1 overscroll-contain">
-          {SENIOR_PRESETS.map((preset) => {
+          {EWI_PRESETS.map((preset) => {
             const isMatch = currentBpm === preset.bpm && currentMeter === preset.meter;
 
             return (

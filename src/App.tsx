@@ -134,63 +134,82 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#180a04] via-[#241108] to-[#120602] text-amber-50 flex flex-col justify-start selection:bg-amber-600 selection:text-white px-3 py-2 sm:px-4">
+    <div className="min-h-[100dvh] overflow-x-hidden bg-gradient-to-b from-[#180a04] via-[#241108] to-[#120602] text-amber-50 flex flex-col justify-between selection:bg-amber-600 selection:text-white px-2.5 sm:px-3.5 pt-[max(env(safe-area-inset-top),8px)] pb-[max(env(safe-area-inset-bottom),10px)]">
       {/* 1. Simplified Clean Header */}
-      <header className="w-full max-w-sm mx-auto flex items-center justify-between pb-1.5 border-b border-amber-900/60">
-        <div className="flex items-baseline gap-2">
-          <h1 className="text-lg font-black text-amber-200 font-serif tracking-tight">
-            银发乐韵节拍器
+      <header className="w-full max-w-md mx-auto flex items-center justify-between pb-1.5 sm:pb-2 border-b border-amber-900/60 shrink-0 min-w-0 gap-2">
+        <div className="flex items-baseline gap-2 min-w-0">
+          <h1 className="text-[clamp(1.1rem,4.8vw,1.35rem)] font-black text-amber-200 font-serif tracking-tight drop-shadow-sm whitespace-nowrap">
+            银发节拍器
           </h1>
-          <span className="text-[10px] text-amber-400/60">红米Note14大字版</span>
+          <span className="hidden min-[350px]:inline text-[clamp(10px,2.8vw,12px)] text-amber-400/80 font-medium whitespace-nowrap">
+            机械大字版
+          </span>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Quick Help toggle */}
           <button
             type="button"
             onClick={() => setShowQuickHelp((prev) => !prev)}
-            className="p-1.5 rounded-lg bg-stone-900/80 text-amber-300 border border-amber-800 text-xs flex items-center gap-1"
+            className="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl bg-stone-900/90 text-amber-300 border border-amber-800 text-xs flex items-center gap-1 shadow-xs active:bg-amber-950 whitespace-nowrap"
             title="查看简单口诀"
           >
-            <Info className="w-3.5 h-3.5" />
-            <span className="text-[11px] font-bold">口诀</span>
+            <Info className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="text-[clamp(11px,3vw,12px)] font-bold">口诀</span>
           </button>
 
           {/* Fullscreen toggle */}
           <button
             type="button"
             onClick={toggleFullScreen}
-            className="p-1.5 rounded-lg bg-stone-900/80 text-amber-300 border border-amber-800 text-xs"
+            className="p-1.5 rounded-xl bg-stone-900/90 text-amber-300 border border-amber-800 text-xs shadow-xs active:bg-amber-950"
             title="切换全屏"
           >
-            <Maximize2 className="w-3.5 h-3.5" />
+            <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
         </div>
       </header>
 
-      {/* Simplified Quick Help Card (Collapsible) */}
+      {/* Simplified Quick Help Modal Overlay (does not squeeze pendulum when open) */}
       {showQuickHelp && (
-        <div className="w-full max-w-sm mx-auto mt-2 p-2.5 rounded-xl bg-amber-950/90 border border-amber-500/60 text-xs space-y-1.5 relative shadow-lg">
-          <button
-            type="button"
-            onClick={() => setShowQuickHelp(false)}
-            className="absolute top-2 right-2 text-amber-400 hover:text-white"
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[2px]"
+          onClick={() => setShowQuickHelp(false)}
+        >
+          <div
+            className="w-full max-w-sm p-4 rounded-2xl bg-amber-950/98 border-2 border-amber-500/80 text-sm space-y-2.5 relative shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
           >
-            <X className="w-4 h-4" />
-          </button>
-          <div className="font-bold text-amber-200">🎵 常见拍号速查：</div>
-          <div className="text-[11px] text-amber-100/90 leading-relaxed">
-            • <strong>2/4 拍</strong>：强 弱（咚 哒，秧歌/进行曲）<br />
-            • <strong>3/4 拍</strong>：强 弱 弱（蓬 恰 恰，慢三/圆舞曲）<br />
-            • <strong>4/4 拍</strong>：强 弱 次强 弱（最常用合唱歌与民歌）<br />
-            • 初学建议选 <strong>60 BPM</strong>，指法熟练后再提速。
+            <button
+              type="button"
+              onClick={() => setShowQuickHelp(false)}
+              className="absolute top-3 right-3 text-amber-400 hover:text-white p-1 rounded-lg active:bg-amber-900"
+              aria-label="关闭口诀"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="font-bold text-base text-amber-200 pr-6">🎵 常见拍号速查：</div>
+            <div className="text-sm text-amber-100/95 leading-relaxed space-y-1.5">
+              <p>• <strong>2/4 拍</strong>：强 弱（咚 哒，秧歌 / 进行曲）</p>
+              <p>• <strong>3/4 拍</strong>：强 弱 弱（蓬 恰 恰，慢三 / 圆舞曲）</p>
+              <p>• <strong>4/4 拍</strong>：强 弱 次强 弱（最常用合唱与民歌）</p>
+              <p>• <strong>6/8 拍</strong>：强 弱 弱 次强 弱 弱（圆润流动感）</p>
+              <p>• <strong>建议</strong>：初学选 <strong>60 BPM</strong>，指法熟练后再提速。</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowQuickHelp(false)}
+              className="w-full py-2 mt-1 rounded-xl bg-amber-600/90 text-white font-bold text-sm active:bg-amber-500"
+            >
+              知道了
+            </button>
           </div>
         </div>
       )}
 
-      {/* 2. All-in-One Content Area (No nested modals needed) */}
-      <main className="w-full max-w-sm mx-auto py-1.5 space-y-2 flex flex-col">
-        {/* Metronome Pendulum & Scales */}
+      {/* 2. All-in-One Content Area - Elastic Vertical Flex Distribution */}
+      <main className="w-full max-w-md mx-auto py-[clamp(4px,1dvh,10px)] flex-1 flex flex-col justify-between min-h-0 min-w-0 gap-[clamp(6px,1.1dvh,10px)]">
+        {/* Metronome Pendulum & Scales - Takes remaining vertical space */}
         <SkeuomorphicMetronome
           bpm={bpm}
           onBpmChange={handleBpmChange}

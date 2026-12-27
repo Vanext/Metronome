@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export type SoundType = 'mechanical' | 'voice' | 'electronic' | 'penetrating';
+export type SoundType = 'mechanical' | 'voice' | 'electronic' | 'penetrating' | 'mute';
 
 // 细分音符：1 = 四分音符(♩ 一拍一下), 2 = 八分音符(♫ 一拍两下/双吐练法), 3 = 三连音(一拍三下), 4 = 十六分音符(♬ 一拍四下/快吐)
 export type Subdivision = 1 | 2 | 3 | 4;

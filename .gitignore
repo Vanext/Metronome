@@ -5,4 +5,8 @@ coverage/
 .DS_Store
 *.log
 .env*
-!.env.example
+key.properties
+*.jks
+*.keystore
+*.apk
+Android_APK本地构建指南_Agent版.md

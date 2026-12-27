@@ -1,1 +1,28 @@
 @import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    touch-action: manipulation;
+  }
+}
+
+/* Compact spacing fallback for short senior phones (e.g., 320x568 / 360x640 / split screen) */
+@media (max-height: 680px) {
+  .metronome-compact-tight {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
